@@ -22,8 +22,24 @@ lookup_order_tool={
             }
         },
         "required":["order_id"]
-    }
+    },
 }
+function=types.FunctionDeclaration(
+    name=lookup_order_tool["name"],
+    description=lookup_order_tool["description"],
+    parameters_json_schema=lookup_order_tool["parameters"]
+)
+tool=types.Tool(function_declarations=[function])
+
+response=client.models.generate_content(
+    model='gemini-3.8-flash',
+    contents="check the status of order order122",
+    config={
+        'response_mime_type':'application/json',
+        'response_json_schema':lookup_order_tool
+    }
+)
+print(response.parsed)
 
 order_details={
     "order122":{
@@ -68,5 +84,5 @@ def lookup_order_status(order_id):
         return {"error":"Order not found"}
 
 
-print(lookup_order_status("Order122"))
-print(lookup_order_status("Order999"))
+print(lookup_order_status("order122"))
+print(lookup_order_status("order999"))
