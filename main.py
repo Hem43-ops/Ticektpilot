@@ -53,6 +53,12 @@ for part in parts:
         print("function name:", function_name)
         print("Arguements:",arguments)
 
+        if function_name == "lookup_order_status":
+            function_result = lookup_order_status(**arguments)
+
+            print("Function result:", function_result)
+
+
 order_details={
     "order122":{
     "customer_name":"Ashok yadav",
