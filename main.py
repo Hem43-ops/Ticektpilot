@@ -78,7 +78,7 @@ tool = types.Tool(function_declarations=[lookup_order_tool])
 user_query = input("Customer: ")
 
 response = client.models.generate_content(
-    model="gemini-3.6-flash",
+    model="gemini-3.5-flash-lite",
     contents=user_query,
     config=types.GenerateContentConfig(
         tools=[tool],
@@ -119,18 +119,22 @@ for part in response.candidates[0].content.parts:
 
 if function_called:
     final_response = client.models.generate_content(
-        model="gemini-3.6-flash",
-        contents=[
-            response.candidates[0].content,
-            types.Content(
-                role="user",
-                parts=function_response_parts,
-            ),
-        ],
-        config=types.GenerateContentConfig(
-            tools=[tool],
+    model="gemini-3.5-flash-lite",
+    contents=[
+        types.Content(
+            role="user",
+            parts=[types.Part.from_text(text=user_query)],
         ),
-    )
+        response.candidates[0].content,
+        types.Content(
+            role="user",
+            parts=function_response_parts,
+        ),
+    ],
+    config=types.GenerateContentConfig(
+        tools=[tool],
+    ),
+)
 
     print("\n--- Final Gemini Answer ---")
     print("TicketPilot:", final_response.text)
