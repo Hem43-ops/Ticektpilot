@@ -1,5 +1,32 @@
+from google import genai
+from google.genai import types
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client=genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
+)
+
+
+lookup_order_tool={
+    "name":"lookup_order_status",
+    "description":"Find the current status and details of a customer order using its order ID.",
+    "parameters":{
+        "type":"OBJECT",
+        "properties":{
+            "order_id":{
+                "type":"STRING",
+                "description":"The unique ID of the customer's order."
+            }
+        },
+        "required":["order_id"]
+    }
+}
+
 order_details={
-    "Order122":{
+    "order122":{
     "customer_name":"Ashok yadav",
     "order_status":"shipped",
     "product_name":"USB C-Type"
