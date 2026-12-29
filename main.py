@@ -45,7 +45,6 @@ order_details = {
 
 
 def lookup_order_status(order_id: str) -> dict:
-    order_id = order_id.lower().strip()
     order = order_details.get(order_id)
 
     if order:
