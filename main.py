@@ -59,7 +59,6 @@ def lookup_order_status(order_id: str) -> dict:
         "error": "Order not found",
     }
 
-
 lookup_order_tool = types.FunctionDeclaration(
     name="lookup_order_status",
     description="Find the current status and details of a customer order using its order ID.",
