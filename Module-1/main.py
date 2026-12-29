@@ -24,6 +24,7 @@ lookup_order_tool={
         "required":["order_id"]
     },
 }
+
 function=types.FunctionDeclaration(
     name=lookup_order_tool["name"],
     description=lookup_order_tool["description"],
@@ -35,11 +36,22 @@ response=client.models.generate_content(
     model='gemini-3.8-flash',
     contents="check the status of order order122",
     config={
-        'response_mime_type':'application/json',
-        'response_json_schema':lookup_order_tool
+         "tools": [tool]
     }
 )
-print(response.parsed)
+print(response)
+
+candidate=response.candidates[0]
+
+parts=candidate.content.parts
+
+for part in parts:
+    if part.function_call:
+        function_name=part.function_call.name
+        arguments=part.function_call.args
+
+        print("function name:", function_name)
+        print("Arguements:",arguments)
 
 order_details={
     "order122":{
